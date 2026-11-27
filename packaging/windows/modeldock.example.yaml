@@ -1,0 +1,45 @@
+# EXAMPLE ONLY. Local Agent writes config/modeldock.yaml in the SELECTED ROOT.
+# No usable credentials, deletion PIN, engine or model are distributed.
+# Start-ModelDock fixes CWD to the selected extraction root.
+data_dir: ./state
+server:
+  host: 127.0.0.1
+  port: 8080
+instances:
+  auto_create_dirs: true
+  instances_dir: ./state/instances
+  logs_dir: ./state/logs
+  default_auto_restart: false
+  default_on_demand_start: false
+  port_range: [8100, 8199]
+database:
+  path: ./state/modeldock.db
+auth:
+  require_management_auth: true
+  require_inference_auth: true
+  management_keys: [] # MUST be replaced by a locally generated private random key.
+                      # Do not start empty: legacy fallback prints a temporary key.
+load_profiles:
+  admin_pin: "" # Optional: owner sets FOUR quoted ASCII digits privately.
+                 # No default. Unconfigured denies deletion only.
+gpu:
+  device_uuids: [] # Empty = no software override, NOT GPU ordinal 0.
+                  # Explicit choice uses actual full GPU UUID, never a guessed index.
+backends:
+  llama-cpp:
+    command: 'C:/APPROVED-ENGINE/llama-server.exe'
+    args: []
+    environment: {}
+    cache_dir: ./state/cache
+    docker:
+      enabled: false
+n1:
+  instance: local # Created separately through the management API, not auto-created.
+  roots:
+    approved: 'C:/APPROVED-MODELS' # Actual parent directory of the provided GGUF.
+  engine_identity: 'ACTUAL-ENGINE-IDENTITY' # Actual local identity, never recommendation.
+  administrator_read_only_placement: false # Owner trust statement required for Windows
+                                         # named-profile save/use; NOT an ACL claim.
+# Full PowerShell first-configuration + instance + inventory/profile examples:
+# LOCAL-AGENT.zh-CN.md. External engines/models remain in their approved locations.
+# Strata requires its own pinned foreground/native-artifact setup; not enabled here.

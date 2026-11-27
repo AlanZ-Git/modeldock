@@ -1,0 +1,37 @@
+{
+  "mode": "fixed_speed",
+  "artifact_id": "REPLACE_WITH_REGISTERED_ARTIFACT_ID",
+  "artifact_manifest_digest": "REPLACE_WITH_VERIFIED_MANIFEST_DIGEST",
+  "baseline": {
+    "context": 4096,
+    "gpu_layers": 0,
+    "flash_attention": true,
+    "kv_type_k": "f16",
+    "kv_type_v": "f16",
+    "batch": 512,
+    "ubatch": 128,
+    "threads": 4
+  },
+  "request": {
+    "template_version": "synthetic-v1",
+    "system_prefix": "Synthetic test only.",
+    "parameters": {"max_tokens": 128, "temperature": 0}
+  },
+  "fixture": {
+    "fixture_id": "synthetic-echo-v1",
+    "messages": [{"role": "user", "content": "Reply with the single word synthetic."}],
+    "synthetic_contains": "synthetic"
+  },
+  "context_bounds": [4096, 4096],
+  "target_context": 4096,
+  "gpu_free_margin_mib": 256,
+  "gpu_devices": [],
+  "max_trials": 4,
+  "wall_seconds": 600,
+  "attempt_seconds": 90,
+  "cleanup_seconds": 10,
+  "max_tokens": 1024,
+  "max_bytes": 4259840,
+  "notice_ref": "REPLACE_WITH_ACTUAL_DELIVERED_NOTICE_REFERENCE",
+  "not_before": 0
+}
